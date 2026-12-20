@@ -218,10 +218,13 @@ export default class WikiToolsPlugin extends Plugin {
 	}
 }
 
-/** Desktop only: read a file relative to the vault folder with Node's fs (dynamic import keeps it out of mobile code paths). */
+/** Desktop only: read a file relative to the vault folder with Node's fs, loaded only inside the Platform.isDesktopApp guard. */
 async function readOutsideVault(vaultBase: string, relPath: string): Promise<string> {
-	if (!Platform.isDesktopApp) throw new Error("only available on desktop");
-	const fs = await import("fs");
-	const path = await import("path");
-	return fs.promises.readFile(path.resolve(vaultBase, relPath), "utf8");
+	if (Platform.isDesktopApp) {
+		// require(), not import(): esbuild keeps import() of an external module, and the renderer cannot resolve "fs".
+		const fs = require("fs") as typeof import("fs");
+		const path = require("path") as typeof import("path");
+		return fs.promises.readFile(path.resolve(vaultBase, relPath), "utf8");
+	}
+	throw new Error("only available on desktop");
 }

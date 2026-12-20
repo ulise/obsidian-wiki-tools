@@ -56,7 +56,7 @@ body {
 	color: var(--wiki-c);
 }
 .nav-file-title[data-wiki-status="deprecated"] .nav-file-title-content {
-	text-decoration: line-through;
+	text-decoration-line: line-through;
 	text-decoration-color: var(--text-faint);
 }
 .nav-file-title[data-wiki-trust] .nav-file-title-content::after {
@@ -73,8 +73,9 @@ body {
 }
 
 /* ---------- file tree filter ---------- */
-.wiki-tools-hidden {
-	display: none !important;
+/* Specific enough to beat Obsidian's own tree-item display rules without !important. */
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container .wiki-tools-hidden {
+	display: none;
 }
 .nav-files-container.wiki-tools-tree-filtered::before {
 	content: attr(data-wiki-filter-label);
@@ -199,7 +200,7 @@ body {
 	white-space: nowrap;
 }
 .wiki-tools-row[data-wiki-status="deprecated"] .wiki-tools-title {
-	text-decoration: line-through;
+	text-decoration-line: line-through;
 	color: var(--text-muted);
 }
 .wiki-tools-badges {

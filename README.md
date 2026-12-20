@@ -169,8 +169,13 @@ stable`, `verified` gesetzt."``
   data attributes and CSS classes are set, all styling is in `styles.css`, and
   everything is removed when the plugin unloads.
 - **Node.js is used only to read a profile file outside the vault**, on
-  desktop, behind `Platform.isDesktopApp`, through a dynamic import. Every
+  desktop, behind `Platform.isDesktopApp`, through `require()` inside that guard. Every
   other file access goes through the Vault API.
+- **All Markdown files are listed** (`Vault.getMarkdownFiles`) to build the
+  page index that the explorer, the file tree colors and the lint work on.
+  Files outside the configured bundle root and dot-paths are skipped.
+- **The clipboard is only written, never read**: *Copy report* and the
+  command *Copy lint report for the agent* put the lint report on it.
 - No network access, no telemetry, no default hotkeys.
 
 ## Development
