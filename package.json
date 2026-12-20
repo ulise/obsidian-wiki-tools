@@ -1,6 +1,6 @@
 {
   "name": "obsidian-wiki-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Obsidian plugin to maintain LLM wikis stored as Open Knowledge Format (OKF) bundles: filter, color, review, deprecate, lint and log.",
   "author": "Uli Schulze-Eyssing",
   "homepage": "https://github.com/ulise/obsidian-wiki-tools#readme",
