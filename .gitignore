@@ -1,0 +1,15 @@
+node_modules/
+main.js
+*.map
+data.json
+.DS_Store
+
+# demo vault: keep its plugin settings, ignore Obsidian's own state and the linked build
+demo-vault/.obsidian/*
+!demo-vault/.obsidian/app.json
+!demo-vault/.obsidian/community-plugins.json
+!demo-vault/.obsidian/plugins/
+demo-vault/.obsidian/plugins/*
+!demo-vault/.obsidian/plugins/llm-wiki-tools/
+demo-vault/.obsidian/plugins/llm-wiki-tools/*
+!demo-vault/.obsidian/plugins/llm-wiki-tools/data.json

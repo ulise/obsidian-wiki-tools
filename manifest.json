@@ -1,0 +1,10 @@
+{
+  "id": "llm-wiki-tools",
+  "name": "LLM Wiki Tools",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "Maintain LLM wikis stored as Open Knowledge Format (OKF) bundles: filter and color pages by their properties, review, deprecate, lint and log.",
+  "author": "Uli Schulze-Eyssing",
+  "authorUrl": "https://github.com/ulise",
+  "isDesktopOnly": false
+}

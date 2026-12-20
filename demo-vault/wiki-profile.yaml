@@ -1,0 +1,23 @@
+# Wiki profile of the demo vault: which types live where, required sections,
+# review periods. Read by LLM Wiki Tools (Settings → Bundle → Wiki profile).
+profile: saman.wiki-profile/v0.1
+langs: [en, de]
+
+directories:
+  concepts: [Concept]
+  methods: [Method]
+  equipment: [Equipment]
+  analyses: [Analysis]
+  sources: [Source Summary]
+root_types: [Glossary]
+
+sections:
+  Concept: [Definition, In practice, See also]
+  Method: [Goal, Steps, Common mistakes, See also]
+  Equipment: [Overview, What to look for, See also]
+  Analysis: [Question, Answer, Basis]
+  Source Summary: [Overview, Key points, Affected pages]
+
+stale_after:
+  Equipment: 12
+no_sources: [Glossary, Source Summary]

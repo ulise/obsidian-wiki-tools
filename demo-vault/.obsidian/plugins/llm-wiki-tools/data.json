@@ -1,0 +1,15 @@
+{
+  "actor": "human:alice",
+  "profilePath": "wiki-profile.yaml",
+  "requiredKeys": [
+    "type",
+    "classification",
+    "generated"
+  ],
+  "allowedValues": {
+    "classification": [
+      "public",
+      "internal"
+    ]
+  }
+}
