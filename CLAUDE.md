@@ -11,3 +11,11 @@ Obsidian plugin for maintaining LLM wikis (Karpathy's "LLM Wiki" pattern) stored
   `setState` unless overriding on purpose): a private `open()` in the lint view silently replaced `View.open` and the view never got attached.
   Use specific names (`openFinding`). Debug in a running Obsidian with its CLI: `obsidian vault=demo-vault dev:errors | eval code=... | dev:screenshot`.
 - Before finishing: `npm run lint`, `npm run build` and `npm test`; if a real wiki is at hand also run the smoke test from README.md.
+- When you start work on an issue, first move its card on the owner's board
+  (https://github.com/users/ulise/projects/1) to **In progress**. New issues land in Backlog by
+  themselves, closed ones in Done. Needs the `gh` scope `project`:
+  ```sh
+  id=$(gh project item-add 1 --owner ulise --url <issue-url> --format json -q .id)
+  gh project item-edit --id "$id" --project-id PVT_kwHOADB8Vc4BwriH \
+    --field-id PVTSSF_lAHOADB8Vc4BwriHzhum0-o --single-select-option-id 47fc9ee4
+  ```
