@@ -1,0 +1,29 @@
+# New and reopened issues go to the owner's project board (https://github.com/users/ulise/projects/1),
+# in the column Backlog. Needs the repository secret ADD_TO_PROJECT_PAT: a classic token with the scopes
+# `project` and `repo` (fine-grained tokens do not reach a user's project).
+name: add to project
+
+on:
+  issues:
+    types: [opened, reopened, transferred]
+
+permissions: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - id: add
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05   # v2.0.1
+        with:
+          project-url: https://github.com/users/ulise/projects/1
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
+      - name: put it in Backlog
+        if: steps.add.outputs.itemId != ''
+        env:
+          GH_TOKEN: ${{ secrets.ADD_TO_PROJECT_PAT }}
+        run: >
+          gh project item-edit --id "${{ steps.add.outputs.itemId }}"
+          --project-id PVT_kwHOADB8Vc4BwriH
+          --field-id PVTSSF_lAHOADB8Vc4BwriHzhum0-o
+          --single-select-option-id f75ad846
